@@ -106,13 +106,17 @@ jobs:
           severity: 'CRITICAL,HIGH'
 
       - name: Install Cosign
-        if: steps.filter.outputs.run == 'true' && github.event_name != 'pull_request' && secrets.COSIGN_PRIVATE_KEY != ''
+        if: steps.filter.outputs.run == 'true' && github.event_name != 'pull_request'
         uses: sigstore/cosign-installer@v3
 
       - name: Sign image with Cosign
-        if: steps.filter.outputs.run == 'true' && github.event_name != 'pull_request' && secrets.COSIGN_PRIVATE_KEY != ''
+        if: steps.filter.outputs.run == 'true' && github.event_name != 'pull_request'
         env:
           COSIGN_PRIVATE_KEY: ${{ secrets.COSIGN_PRIVATE_KEY }}
           COSIGN_PASSWORD: ""
         run: |
-          cosign sign -y --key env://COSIGN_PRIVATE_KEY "${{ steps.meta.outputs.image }}@${{ steps.build_push.outputs.digest }}"
+          if [[ -n "$COSIGN_PRIVATE_KEY" ]]; then
+            cosign sign -y --key env://COSIGN_PRIVATE_KEY "${{ steps.meta.outputs.image }}@${{ steps.build_push.outputs.digest }}"
+          else
+            echo "COSIGN_PRIVATE_KEY not set; skipping signing."
+          fi
