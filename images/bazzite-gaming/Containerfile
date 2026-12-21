@@ -1,0 +1,14 @@
+FROM ghcr.io/ublue-os/bazzite-nvidia-open:stable
+
+LABEL org.opencontainers.image.title="bazzite-gaming"
+LABEL org.opencontainers.image.description="Custom immutable Bazzite (bootc, NVIDIA open) gaming desktop image"
+LABEL org.opencontainers.image.source="https://github.com/bar2sek/ublue-bootc-images"
+
+# Load uhid kernel module for Sunshine/Moonlight virtual gamepad emulation
+RUN printf 'uhid\n' > /etc/modules-load.d/60-sunshine.conf
+
+# Enable SSH by default for headless administration
+RUN systemctl enable sshd.service
+
+# Validate bootc image structure when available
+RUN if command -v bootc >/dev/null 2>&1; then bootc container lint || true; fi

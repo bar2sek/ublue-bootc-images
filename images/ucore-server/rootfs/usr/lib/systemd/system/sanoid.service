@@ -1,0 +1,10 @@
+[Unit]
+Description=Snapshot ZFS Pool via Sanoid
+Requires=zfs.target
+After=zfs.target
+ConditionPathExists=/etc/sanoid/sanoid.conf
+
+[Service]
+Environment=TZ=UTC
+Type=oneshot
+ExecStart=/usr/sbin/sanoid --cron

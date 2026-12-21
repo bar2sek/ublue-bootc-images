@@ -1,0 +1,18 @@
+# Secrets & Signing Keys (NEVER commit)
+cosign.key
+*.key
+*.pem
+*.p12
+.env
+.env.*
+
+# Ignition outputs (machine-specific; keep in personal-technology or local)
+*.ign
+
+# macOS & Editor Metadata
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+.vscode/
+.idea/
