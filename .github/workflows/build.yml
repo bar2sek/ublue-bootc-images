@@ -97,7 +97,7 @@ jobs:
 
       - name: Run Trivy vulnerability scan (report only)
         if: steps.filter.outputs.run == 'true' && github.event_name != 'pull_request'
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: "${{ steps.meta.outputs.image }}@${{ steps.build_push.outputs.digest }}"
           format: 'table'
