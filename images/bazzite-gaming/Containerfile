@@ -10,6 +10,5 @@ RUN printf 'uhid\n' > /etc/modules-load.d/60-sunshine.conf
 # Enable SSH by default for headless administration
 RUN systemctl enable sshd.service
 
-# Commit OSTree container metadata & validate bootc image structure
-RUN if command -v ostree >/dev/null 2>&1; then ostree container commit; fi && \
-    if command -v bootc >/dev/null 2>&1; then bootc container lint || true; fi
+# Validate bootc image structure
+RUN bootc container lint || true

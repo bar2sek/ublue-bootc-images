@@ -47,6 +47,5 @@ RUN chmod 0644 /usr/lib/systemd/system/sanoid.service /usr/lib/systemd/system/sa
 # 5. Enable core services cleanly in the image
 RUN systemctl enable docker.service amazon-ssm-agent.service sanoid.timer
 
-# 6. Commit OSTree container metadata & validate bootc image structure
-RUN if command -v ostree >/dev/null 2>&1; then ostree container commit; fi && \
-    if command -v bootc >/dev/null 2>&1; then bootc container lint || true; fi
+# 6. Validate bootc image structure
+RUN bootc container lint || true
