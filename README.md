@@ -6,7 +6,7 @@ Declarative **Golden Image Factory** building signed, immutable [`bootc`](https:
 
 | Image | Base | Target Role | Key Additions |
 | :--- | :--- | :--- | :--- |
-| `ghcr.io/bar2sek/ucore-server:stable` | `ghcr.io/ublue-os/ucore:stable-zfs` | 24/7 Docker/ZFS server & RTC-wake ZFS backup NAS | `amazon-ssm-agent`, `nut`, `sanoid`/`syncoid`, `restic`, `lazydocker`, `smartmontools` |
+| `ghcr.io/bar2sek/ucore-server:stable` | `ghcr.io/ublue-os/ucore:stable` | 24/7 Docker/ZFS server & RTC-wake ZFS backup NAS | `amazon-ssm-agent`, `nut`, `sanoid`/`syncoid`, `restic`, `lazydocker`, `smartmontools` |
 | `ghcr.io/bar2sek/bazzite-gaming:stable` | `ghcr.io/ublue-os/bazzite-nvidia-open:stable` | On-demand bare-metal NVIDIA gaming desktop | `sshd` enabled, `uhid` gamepad module for Sunshine/Moonlight |
 
 ## How Image-Based Patching Works

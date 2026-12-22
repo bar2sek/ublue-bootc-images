@@ -1,4 +1,4 @@
-FROM ghcr.io/ublue-os/ucore:stable-zfs
+FROM ghcr.io/ublue-os/ucore:stable
 
 LABEL org.opencontainers.image.title="ucore-server"
 LABEL org.opencontainers.image.description="Custom immutable uCore (bootc) server image with OpenZFS, Sanoid/Syncoid, NUT, AWS SSM Agent, and lazydocker"
