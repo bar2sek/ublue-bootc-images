@@ -39,11 +39,14 @@ RUN set -eux; \
     install -m 0755 /tmp/lazydocker /usr/bin/lazydocker; \
     rm -f /tmp/lazydocker.tar.gz /tmp/lazydocker
 
-# 4. Bake shared systemd units (sanoid timer only activates when /etc/sanoid/sanoid.conf exists)
-COPY rootfs/ /
+# 4. Bake shared systemd units (copy only unit files so root / permissions are never altered)
+COPY rootfs/usr/lib/systemd/system/sanoid.service /usr/lib/systemd/system/sanoid.service
+COPY rootfs/usr/lib/systemd/system/sanoid.timer /usr/lib/systemd/system/sanoid.timer
+RUN chmod 0644 /usr/lib/systemd/system/sanoid.service /usr/lib/systemd/system/sanoid.timer
 
 # 5. Enable core services cleanly in the image
 RUN systemctl enable docker.service amazon-ssm-agent.service sanoid.timer
 
-# 6. Validate bootc image structure when available
-RUN if command -v bootc >/dev/null 2>&1; then bootc container lint || true; fi
+# 6. Commit OSTree container metadata & validate bootc image structure
+RUN if command -v ostree >/dev/null 2>&1; then ostree container commit; fi && \
+    if command -v bootc >/dev/null 2>&1; then bootc container lint || true; fi
